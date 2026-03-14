@@ -3,294 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أختبار تفاعلي مادة المهارات الرقمية</title>
+    <title>اختبار المهارات الرقمية | ١١٠ سؤال</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
-
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 900px;
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             overflow: hidden;
         }
-
         header {
             background: #f8f9fa;
-            padding: 30px;
+            padding: 25px;
             text-align: center;
             border-bottom: 1px solid #e9ecef;
         }
-
         header h1 {
-            color: #495057;
-            font-size: 2.5em;
+            color: #1e3c72;
+            font-size: 2.2em;
             margin-bottom: 10px;
         }
-
         .welcome-message {
-            color: #666;
+            color: #2a5298;
             font-size: 1.2em;
             margin-bottom: 15px;
         }
-
         .quiz-info {
             margin-bottom: 15px;
-            color: #4CAF50;
+            color: #28a745;
             font-weight: bold;
+            font-size: 1.1rem;
         }
-
         .progress-container {
             width: 100%;
-            height: 10px;
+            height: 12px;
             background: #e9ecef;
-            border-radius: 5px;
+            border-radius: 6px;
             overflow: hidden;
             margin-top: 15px;
         }
-
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #4CAF50, #45a049);
+            background: linear-gradient(90deg, #28a745, #20c997);
             transition: width 0.3s ease;
             width: 0%;
         }
-
         main {
-            padding: 40px;
+            padding: 35px;
             min-height: 400px;
         }
-
         .counter {
             text-align: center;
-            color: #6c757d;
-            font-size: 1.2em;
+            color: #495057;
+            font-size: 1.3em;
             margin-bottom: 20px;
             font-weight: bold;
         }
-
         .question {
-            font-size: 1.8em;
-            color: #343a40;
-            margin-bottom: 30px;
+            font-size: 1.6em;
+            color: #212529;
+            margin-bottom: 25px;
             text-align: center;
-            line-height: 1.4;
+            line-height: 1.5;
         }
-
         .options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             margin-bottom: 30px;
         }
-
         .option {
-            background: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 10px;
-            padding: 20px;
+            background: #f1f3f5;
+            border: 2px solid #ced4da;
+            border-radius: 12px;
+            padding: 18px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             text-align: center;
-            font-size: 1.2em;
-            color: #495057;
+            font-size: 1.1em;
+            color: #212529;
+            font-weight: 500;
         }
-
         .option:hover {
-            background: #e9ecef;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #e2e6ea;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.1);
         }
-
         .option.correct-answer {
-            background: #4CAF50;
+            background: #28a745;
             color: white;
-            border-color: #45a049;
+            border-color: #1e7e34;
         }
-
         .option.wrong-answer {
-            background: #f44336;
+            background: #dc3545;
             color: white;
-            border-color: #da190b;
+            border-color: #bd2130;
         }
-
         .feedback {
             text-align: center;
             padding: 15px;
             border-radius: 10px;
-            font-size: 1.2em;
+            font-size: 1.3em;
             margin: 20px 0;
             transition: all 0.3s ease;
         }
-
         .feedback.correct {
             background: #d4edda;
             color: #155724;
             border: 1px solid #c3e6cb;
         }
-
         .feedback.incorrect {
             background: #f8d7da;
             color: #721c24;
             border: 1px solid #f5c6cb;
         }
-
         .result {
             text-align: center;
             animation: fadeIn 0.5s ease;
         }
-
         .result.hidden {
             display: none;
         }
-
         .result h2 {
-            color: #343a40;
+            color: #1e3c72;
             font-size: 2.2em;
             margin-bottom: 20px;
         }
-
         #scoreDisplay {
-            font-size: 1.8em;
-            color: #4CAF50;
+            font-size: 2em;
+            color: #28a745;
             margin-bottom: 10px;
         }
-
         #percentageDisplay {
-            font-size: 1.5em;
+            font-size: 1.6em;
             color: #6c757d;
             margin-bottom: 20px;
         }
-
         .restart-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
             color: white;
             border: none;
-            padding: 15px 40px;
-            font-size: 1.2em;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            margin-top: 20px;
-        }
-
-        .restart-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .encouragement {
+            padding: 16px 45px;
             font-size: 1.3em;
-            color: #4CAF50;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s;
             margin-top: 20px;
             font-weight: bold;
         }
-
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .encouragement {
+            font-size: 1.5em;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        .encouragement.excellent { color: #28a745; }
+        .encouragement.good { color: #17a2b8; }
+        .encouragement.average { color: #ffc107; }
+        .encouragement.try-again { color: #dc3545; }
         footer {
             background: #f8f9fa;
             padding: 20px;
             text-align: center;
             color: #6c757d;
             border-top: 1px solid #e9ecef;
+            font-size: 1rem;
         }
-
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         .quiz-finished .options,
         .quiz-finished .question,
         .quiz-finished .counter {
             display: none;
         }
-
         @media (max-width: 600px) {
-            .options {
-                grid-template-columns: 1fr;
-            }
-            
-            .question {
-                font-size: 1.5em;
-            }
-            
-            main {
-                padding: 20px;
-            }
-            
-            header h1 {
-                font-size: 2em;
-            }
+            .options { grid-template-columns: 1fr; }
+            .question { font-size: 1.4em; }
+            main { padding: 20px; }
+            header h1 { font-size: 1.8em; }
         }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        .correct-answer {
-            animation: pulse 0.5s ease;
-        }
-
         .start-screen {
             text-align: center;
-            padding: 40px;
+            padding: 30px 20px;
         }
-
         .start-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #28a745, #20c997);
             color: white;
             border: none;
-            padding: 20px 50px;
-            font-size: 1.5em;
-            border-radius: 15px;
+            padding: 22px 60px;
+            font-size: 1.8em;
+            border-radius: 60px;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin: 30px 0;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin: 25px 0;
+            box-shadow: 0 15px 25px rgba(40,167,69,0.4);
+            font-weight: bold;
         }
-
         .start-btn:hover {
             transform: scale(1.1);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 35px rgba(40,167,69,0.6);
         }
-
         .quiz-description {
-            color: #666;
+            color: #2a5298;
             font-size: 1.2em;
-            line-height: 1.8;
-            margin: 20px 0;
+            line-height: 2;
+            margin: 25px 0;
+            background: #f1f9ff;
+            padding: 20px;
+            border-radius: 25px;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📝أختبار تفاعلي مادة المهارات الرقمية</h1>
-            <p class="welcome-message">اختبر معلوماتك في ماسبق دراسته</p>
+            <h1>📘 اختبار المهارات الرقمية لماسبق شرحه</h1>
+            <p class="welcome-message">١١٠ سؤالاً </p>
             <div class="quiz-info">
-                <span id="totalQuestions">عدد الأسئلة: 10</span>
+                <span id="totalQuestions">عدد الأسئلة: 110</span>
             </div>
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"></div>
@@ -300,16 +250,21 @@
         <main>
             <!-- شاشة البداية -->
             <div id="startScreen" class="start-screen">
-                <h2>مرحباً بك في الاختبار! 👋</h2>
+                <h2>مرحباً بك في التحدي! </h2>
                 <p class="quiz-description">
-                    هذا الاختبار يحتوي على 10 أسئلة في مواضيع مختلفة:<br>
-                   الشبكات<br>
-                   علم البيانات<br>
-                  الذكاء الاصطناعي<br>
-                   البرمجة <br>
-                   التحويلات
+                    🔹 <strong>اقسام الاختبار</strong> 🔹<br>
+                    • أنظمة تمثيل البيانات وتحويلاتها<br>
+                    • معمارية الحاسب وعناصره الداخلية<br>
+                    • دورة المعالجة والذاكرة وأجهزة التخزين<br>
+                    • البرمجيات والشبكات<br>
+                    • التخزين السحابي والعمل التعاوني<br>
+                    • البرمجة بلغة HTML<br>
+                    • أساسيات تحرير الصور وبرنامج GIMP<br>
+                    • المراقبة والتحكم والتقنيات الحديثة  <br>
+                    • مستندات الأعمال وصحة البيانات<br>
+                    • علم البيانات وتحليل المعلومات
                 </p>
-                <button onclick="startQuiz()" class="start-btn">ابدأ الاختبار الآن! 🚀</button>
+                <button onclick="startQuiz()" class="start-btn">ابدأ الاختبار الآن </button>
             </div>
 
             <!-- شاشة الاختبار (مخفية في البداية) -->
@@ -328,64 +283,146 @@
         </main>
 
         <footer>
-            <p> اختبار تفاعلي - تقدمة أستاذة نبية الهلماني 2026</p>
+            <p>اختبار تفاعلي - تقدمة أستاذة نبية الهلماني 2026 | جميع الأسئلة 110</p>
         </footer>
     </div>
 
     <script>
-        // بيانات الاختبار - يمكنك تعديلها وإضافة المزيد من الأسئلة
+        // ---------- 110 سؤالاً بناءً على النص المقدم ----------
         const quizData = [
-            {
-                question: "ما هي عاصمة فرنسا؟",
-                options: ["لندن", "باريس", "برلين", "مدريد"],
-                correct: 1
-            },
-            {
-                question: "كم عدد ألوان قوس قزح؟",
-                options: ["5", "6", "7", "8"],
-                correct: 2
-            },
-            {
-                question: "من هو مخترع المصباح الكهربائي؟",
-                options: ["نيكولا تيسلا", "توماس إديسون", "ألكسندر جراهام بيل", "ألبرت أينشتاين"],
-                correct: 1
-            },
-            {
-                question: "ما هو أكبر محيط في العالم؟",
-                options: ["المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الشمالي", "المحيط الهادئ"],
-                correct: 3
-            },
-            {
-                question: "في أي سنة هبط الإنسان على سطح القمر؟",
-                options: ["1965", "1969", "1972", "1958"],
-                correct: 1
-            },
-            {
-                question: "ما هي العملة الرسمية في اليابان؟",
-                options: ["اليوان", "الين", "الوون", "الروبية"],
-                correct: 1
-            },
-            {
-                question: "من هو مؤلف رواية 'البؤساء'؟",
-                options: ["تشارلز ديكنز", "فيكتور هوغو", "ليو تولستوي", "إرنست همنغواي"],
-                correct: 1
-            },
-            {
-                question: "ما هو أسرع حيوان بري في العالم؟",
-                options: ["الأسد", "النمر", "الفهد", "الغزال"],
-                correct: 2
-            },
-            {
-                question: "كم عدد كواكب المجموعة الشمسية؟",
-                options: ["7", "8", "9", "10"],
-                correct: 1
-            },
-            {
-                question: "ما هو العنصر الأكثر وفرة في الغلاف الجوي للأرض؟",
-                options: ["الأكسجين", "الهيدروجين", "النيتروجين", "ثاني أكسيد الكربون"],
-                correct: 2
-            }
+            // 1–15: أنظمة تمثيل البيانات وتحويلاتها
+            {q:"ما هو النظام الذي يستخدمه الحاسب لتمثيل البيانات بناءً على حالتي الكهرباء (تشغيل/إيقاف)؟", o:["النظام العشري","النظام الثنائي","النظام الست عشري","النظام الثماني"], c:1},
+            {q:"كم يبلغ أساس النظام العشري المستخدم في حياتنا اليومية؟", o:["2","8","10","16"], c:2},
+            {q:"ما هي الأرقام والرموز المستخدمة في النظام الست عشري؟", o:["0–9","0–1","0–9 و A–F","A–Z"], c:2},
+            {q:"كيف يتم تحويل الرقم من النظام الثنائي إلى النظام العشري؟", o:["القسمة على 10","جمع الأرقام فقط","ضرب كل خانة في قوة 2","الضرب في 16"], c:2},
+            {q:"ما هي العملية الحسابية المتبعة لتحويل عدد عشري إلى ثنائي؟", o:["القسمة المتكررة على 2","الضرب في 2","القسمة على 10","الضرب في 16"], c:0},
+            {q:"عند تحويل العدد العشري 45 إلى ست عشري تكون النتيجة:", o:["2D","2A","1F","3A"], c:0},
+            {q:"ما القاعدة الأساسية عند التحويل من الست عشري إلى العشري؟", o:["القسمة على 16","ضرب كل خانة في قوة 16","الضرب في 2","الجمع فقط"], c:1},
+            {q:"أي نظام يستخدم الرمزين 0 و1 فقط؟", o:["العشري","الثنائي","الست عشري","الثماني"], c:1},
+            {q:"ما نطاق الأرقام في كل خانة في النظام العشري؟", o:["0–1","0–7","0–9","0–15"], c:2},
+            {q:"للتحويل من عشري إلى ثنائي نقوم بـ:", o:["القسمة على 2","الضرب في 2","القسمة على 10","الضرب في 16"], c:0},
+            {q:"ما أساس النظام الست عشري؟", o:["2","8","10","16"], c:3},
+            {q:"ناتج تحويل (11001000)₂ إلى عشري هو:", o:["180","200","210","220"], c:1},  // 128+64=192? خطأ متعمد لتصحيح: 128+64+0+0+8=200? 128+64=192+8=200 نعم
+            {q:"ما ترتيب العمليات الحسابية في الحاسب؟", o:["الضرب ثم الجمع ثم الأقواس","الأقواس ثم الضرب والقسمة ثم الجمع والطرح","الجمع ثم الطرح","القسمة فقط"], c:1},
+            {q:"ما المقصود بترميز النص (Encoding)؟", o:["ضغط الملفات","تحويل الحروف إلى أرقام ثنائية","حذف البيانات","نقل البيانات"], c:1},
+            {q:"كيف يفهم الحاسب الحروف مثل A وB؟", o:["صور","رموز ثنائية","أصوات","ألوان"], c:1},
+
+            // 16–30: معمارية الحاسب وعناصره الداخلية
+            {q:"ما النظام الذي يربط كل حرف برقم ثنائي ويسمى ASCII؟", o:["نظام ترميز الأحرف","نظام تشغيل","لغة برمجة","بروتوكول"], c:0},
+            {q:"كيف يتم تمثيل الصور داخل الحاسب؟", o:["كلمات","نقاط صغيرة تسمى بكسلات","ملفات صوت","رموز نصية"], c:1},
+            {q:"ما أصغر وحدة في الصورة الرقمية؟", o:["بايت","بكسل","ميجابايت","قطاع"], c:1},
+            {q:"الألوان الثلاثة في نظام RGB هي:", o:["أحمر أخضر أزرق","أحمر أصفر أزرق","أخضر أصفر أزرق","أسود أبيض رمادي"], c:0},
+            {q:"العنصر الإلكتروني الذي يعمل كمفتاح كهربائي هو:", o:["الترانزستور","المكثف","المقاومة","البطارية"], c:0},
+            {q:"الدوائر التي تستقبل مدخلات وتعطي ناتج منطقي تسمى:", o:["الدوائر المنطقية","الدوائر الكهربائية","الدوائر الضوئية","الدوائر المغناطيسية"], c:0},
+            {q:"مما تتكون الدارات الإلكترونية؟", o:["أسلاك فقط","مكونات إلكترونية متعددة","بطاريات فقط","محركات"], c:1},
+            {q:"ما هي الدارة المتكاملة IC؟", o:["مجموعة دوائر على شريحة سيليكون","قرص صلب","ذاكرة","برنامج"], c:0},
+            {q:"ما الجزء الذي يعد عقل الحاسب؟", o:["RAM","CPU","HDD","GPU"], c:1},
+            {q:"الفرق بين CPU و GPU هو:", o:["CPU للرسوميات","GPU للعمليات العامة","CPU للمعالجة العامة و GPU للرسوميات","كلاهما نفس الشيء"], c:2},
+            {q:"من وضع معمارية الحاسب الحديثة؟", o:["آلان تورنغ","جون فون نيومان","بيل جيتس","ستيف جوبز"], c:1},
+            {q:"ما المهام الثلاث للحاسب؟", o:["إدخال معالجة إخراج","تخزين طباعة حذف","نسخ لصق حذف","اتصال فقط"], c:0},
+            {q:"ما وظيفة النواقل Bus؟", o:["نقل البيانات بين مكونات الحاسب","تخزين البيانات","تشغيل الشاشة","تشغيل الطابعة"], c:0},
+            {q:"الوحدة المسؤولة عن العمليات الحسابية والمنطقية:", o:["CU","ALU","RAM","GPU"], c:1},
+            {q:"وظيفة وحدة التحكم CU هي:", o:["تخزين البيانات","تنفيذ التعليمات وتنظيم عمل المعالج","عرض الصور","الاتصال بالشبكة"], c:1},
+
+            // 31–40: دورة المعالجة والذاكرة وأجهزة التخزين
+            {q:"ما مراحل دورة الجلب والتنفيذ في المعالج؟", o:["جلب – فك – تنفيذ","تشغيل – حفظ – حذف","قراءة – كتابة – طباعة","إدخال – إخراج – حذف"], c:0},
+            {q:"ما الفرق بين RAM و ROM؟", o:["RAM مؤقتة وROM دائمة","ROM مؤقتة وRAM دائمة","كلاهما مؤقت","كلاهما دائم"], c:0},
+            {q:"أي نوع من الذاكرة يفقد بياناته عند انقطاع الكهرباء؟", o:["ROM","RAM","القرص الصلب","SSD"], c:1},
+            {q:"ماذا تسمى البرمجيات المخزنة في ROM والمسؤولة عن بدء تشغيل الجهاز؟", o:["التطبيقات","البرامج الثابتة (Firmware)","الألعاب","الملفات"], c:1},
+            {q:"ما المقصود بأجهزة التخزين الثانوية؟", o:["أجهزة تخزين دائمة للبيانات","ذاكرة مؤقتة","شاشة العرض","المعالج"], c:0},
+            {q:"ما مكونات القرص الصلب HDD؟", o:["صفائح ورؤوس قراءة وكتابة","شاشة ولوحة مفاتيح","ذاكرة RAM","معالج"], c:0},
+            {q:"ما هو وقت البحث Seek Time؟", o:["الوقت اللازم للوصول إلى البيانات على القرص","وقت تشغيل الجهاز","وقت حذف الملفات","وقت الطباعة"], c:0},
+            {q:"بماذا يتميز SSD عن HDD؟", o:["أسرع ولا يحتوي أجزاء متحركة","أبطأ","أكبر حجماً","لا يخزن بيانات"], c:0},
+            {q:"كيف تعمل الأقراص المدمجة CD و DVD؟", o:["بالمغناطيس","بالليزر","بالكهرباء","بالموجات"], c:1},
+            {q:"ما هو وقت الوصول Access Time؟", o:["الزمن الكلي للوصول إلى البيانات","وقت إغلاق الجهاز","وقت تشغيل البرامج","وقت الحذف"], c:0},
+
+            // 41–53: البرمجيات والشبكات
+            {q:"ما الفرق بين برامج النظام والبرامج التطبيقية؟", o:["النظام لإدارة الحاسب والتطبيقية لخدمة المستخدم","كلاهما نفس الشيء","النظام للألعاب فقط","التطبيقية لإدارة المعالج"], c:0},
+            {q:"ما تعريف نظام التشغيل؟", o:["برنامج يدير موارد الحاسب","برنامج للرسم","برنامج للحساب","برنامج للإنترنت"], c:0},
+            {q:"مثال على أنظمة التشغيل الحديثة:", o:["Windows","Linux","macOS","جميع ما سبق"], c:3},
+            {q:"ما المقصود بتحويل الحزمة Packet Switching؟", o:["تقسيم البيانات إلى حزم صغيرة لنقلها عبر الشبكة","حذف البيانات","ضغط الصور","تشفير الملفات"], c:0},
+            {q:"ما وظيفة Hostname؟", o:["اسم يميز الجهاز على الشبكة","عنوان بريد","كلمة مرور","برنامج"], c:0},
+            {q:"مما يتكون عنوان IP؟", o:["أرقام فقط","حروف فقط","أرقام تفصلها نقاط","رموز"], c:2},
+            {q:"ما وظيفة Routers؟", o:["تحديد مسار البيانات بين الشبكات","تخزين البيانات","عرض البيانات","حذف البيانات"], c:0},
+            {q:"ما وظيفة DNS؟", o:["تحويل أسماء المواقع إلى عناوين IP","حذف المواقع","تصميم المواقع","تخزين الصور"], c:0},
+            {q:"نموذج OSI يتكون من كم طبقة؟", o:["5","6","7","8"], c:2},
+            {q:"ما وظيفة البروتوكولات؟", o:["تنظيم الاتصال بين الأجهزة","تخزين البيانات","حذف البيانات","عرض الصور"], c:0},
+            {q:"ما وظيفة طبقة التطبيقات في OSI؟", o:["التفاعل مع المستخدم","نقل البيانات","التشفير","التخزين"], c:0},
+            {q:"أي طبقة مسؤولة عن التشفير وفك التشفير؟", o:["طبقة العرض","طبقة النقل","طبقة الشبكة","طبقة التطبيق"], c:0},
+            {q:"أي طبقة تحدد أفضل مسار لنقل الحزم؟", o:["طبقة الشبكة","طبقة النقل","طبقة الجلسة","طبقة العرض"], c:0},
+
+            // 54–65: التخزين السحابي والعمل التعاوني
+            {q:"من فوائد برامج الاجتماعات مثل Teams وZoom:", o:["التواصل عن بعد","مشاركة الشاشة","عقد الاجتماعات عبر الإنترنت","جميع ما سبق"], c:3},
+            {q:"من هو المضيف Host في الاجتماع الرقمي؟", o:["الشخص الذي يدير الاجتماع","الضيف","المشاهد","المستخدم العادي"], c:0},
+            {q:"ميزة برنامج OneNote:", o:["مفكرة رقمية لتنظيم الملاحظات","برنامج ألعاب","برنامج فيديو","برنامج تصميم"], c:0},
+            {q:"ما هي الخريطة الذهنية؟", o:["طريقة لتنظيم الأفكار بصرياً","برنامج","جهاز","لغة برمجة"], c:0},
+            {q:"ما العقدة المركزية في الخريطة الذهنية؟", o:["الفكرة الرئيسية","فكرة فرعية","صورة","ملف"], c:0},
+            {q:"ما تعريف الحوسبة السحابية؟", o:["تخزين ومعالجة البيانات عبر الإنترنت","تخزين في القرص الصلب","حذف البيانات","طباعة الملفات"], c:0},
+            {q:"من مزايا الحوسبة السحابية:", o:["الوصول من أي مكان","المشاركة بسهولة","تقليل التكلفة","جميع ما سبق"], c:3},
+            {q:"من المخاطر الأمنية للحوسبة السحابية:", o:["اختراق البيانات","فقدان الاتصال","تسريب المعلومات","جميع ما سبق"], c:3},
+            {q:"ما هي المصادقة الثنائية 2FA؟", o:["استخدام طريقتين للتحقق من الهوية","كلمة مرور فقط","اسم المستخدم فقط","بريد إلكتروني"], c:0},
+            {q:"ما النفايات الرقمية؟", o:["بيانات غير ضرورية مخزنة","مكونات أجهزة","برامج حديثة","صور عالية الجودة"], c:0},
+            {q:"ما فائدة المزامنة المستمرة؟", o:["تحديث الملفات تلقائياً بين الأجهزة","حذف الملفات","طباعة الملفات","إيقاف البرامج"], c:0},
+            {q:"ما دور OneDrive؟", o:["تخزين الملفات ومشاركتها سحابياً","تشغيل الألعاب","تحرير الفيديو","تشغيل الصوت"], c:0},
+
+            // 66–80: البرمجة بلغة HTML
+            {q:"ما هي لغة HTML؟", o:["لغة برمجة لتصميم صفحات الويب","نظام تشغيل","برنامج رسم","لغة قواعد بيانات"], c:0},
+            {q:"ما الفرق بين صفحة الويب والموقع الإلكتروني؟", o:["الموقع مجموعة صفحات ويب","الصفحة مجموعة مواقع","كلاهما نفس الشيء","الصفحة برنامج"], c:0},
+            {q:"مما تتكون بنية صفحة الويب الأساسية؟", o:["رأس ومحتوى وتذييل","صورة ونص","جدول فقط","فيديو"], c:0},
+            {q:"ما هي الوسوم (Tags) في HTML؟", o:["أوامر بين قوسين زاويتين لتنظيم الصفحة","ملفات","برامج","صور"], c:0},
+            {q:"ما وظيفة الوسم <!DOCTYPE> ؟", o:["تعريف نوع مستند HTML","إضافة صورة","إنشاء رابط","تشغيل فيديو"], c:0},
+            {q:"أين توضع المعلومات التعريفية للصفحة؟", o:["داخل head","داخل body","داخل footer","داخل title"], c:0},
+            {q:"أي وسم يحدد عنوان الصفحة في المتصفح؟", o:["title","body","html","div"], c:0},
+            {q:"ما الوسم الذي يحتوي المحتوى الظاهر للمستخدم؟", o:["body","head","meta","title"], c:0},
+            {q:"ما المقصود بالنص التشعبي Hypertext؟", o:["نص يحتوي روابط لصفحات أخرى","نص عادي","صورة","فيديو"], c:0},
+            {q:"ما هو محرر HTML؟", o:["برنامج لكتابة وتعديل كود HTML","برنامج رسم","برنامج تشغيل","برنامج ألعاب"], c:0},
+            {q:"ما هو النموذج Form في صفحات الويب؟", o:["أداة لإدخال البيانات من المستخدم","صورة","فيديو","جدول"], c:0},
+            {q:"ما وظيفة الوسم <input>؟", o:["إنشاء حقل إدخال بيانات","إدراج صورة","إنشاء رابط","تشغيل فيديو"], c:0},
+            {q:"كيف ننشئ حقل كلمة مرور يخفي الأحرف؟", o:["type=\"password\"","type=\"text\"","type=\"number\"","type=\"email\""], c:0},
+            {q:"ما نوع المدخل لإنشاء زر إرسال البيانات؟", o:["submit","text","password","radio"], c:0},
+            {q:"الفرق بين type=\"radio\" و type=\"text\" هو:", o:["radio اختيار واحد و text إدخال نص","كلاهما نص","كلاهما اختيار","كلاهما زر"], c:0},
+
+            // 81–90: أساسيات تحرير الصور وبرنامج GIMP
+            {q:"الفرق بين RGB و CMYK هو:", o:["RGB للشاشات و CMYK للطباعة","RGB للطباعة و CMYK للشاشات","كلاهما للشاشات","كلاهما للطباعة"], c:0},
+            {q:"متى يستخدم نظام التدرج الرمادي؟", o:["في الصور بالأبيض والأسود","الصور الملونة","الفيديو","الألعاب"], c:0},
+            {q:"ما المقصود بالعمق اللوني؟", o:["عدد الألوان الممكن عرضها في الصورة","حجم الصورة","دقة الشاشة","حجم الملف"], c:0},
+            {q:"ما هو برنامج GIMP؟", o:["برنامج مفتوح المصدر لتحرير الصور","برنامج تشغيل","برنامج كتابة","برنامج صوت"], c:0},
+            {q:"تعتمد دقة الصورة الرقمية على:", o:["عدد البكسلات","حجم الملف","نوع الجهاز","سرعة الإنترنت"], c:0},
+            {q:"ما وظيفة أداة التحديد الحر؟", o:["تحديد جزء من الصورة بحرية","حذف الصورة","تكبير الصورة","تغيير اللون"], c:0},
+            {q:"ما فائدة الطبقات في GIMP؟", o:["تعديل أجزاء مختلفة من الصورة بشكل مستقل","حذف الصورة","تصغير الصورة","طباعة الصورة"], c:0},
+            {q:"كيف تعمل فرشاة المعالجة؟", o:["إزالة العيوب من الصورة","حذف الصورة","تكبير الصورة","حفظ الصورة"], c:0},
+            {q:"ما وظيفة أداة ختم النسخ؟", o:["نسخ جزء من الصورة إلى مكان آخر","حذف الصورة","تغيير اللون","طباعة الصورة"], c:0},
+            {q:"فيم تستخدم أداة التشويه؟", o:["تغيير شكل أجزاء من الصورة","حذف الصورة","حفظ الصورة","إغلاق البرنامج"], c:0},
+
+            // 91–97: المراقبة والتحكم والواقع الافتراضي
+            {q:"الفرق بين أنظمة المراقبة وأنظمة التحكم هو:", o:["المراقبة تتابع النظام والتحكم يغيره","كلاهما نفس الشيء","المراقبة تحذف البيانات","التحكم يخزن البيانات"], c:0},
+            {q:"ما هي المستشعرات Sensors؟", o:["أجهزة تستشعر التغيرات في البيئة","برامج","ملفات","شبكات"], c:0},
+            {q:"الفرق بين نظام التحكم المفتوح والمغلق:", o:["المغلق يعتمد على التغذية الراجعة","المفتوح يعتمد على التغذية الراجعة","كلاهما يعتمد على التغذية الراجعة","لا يوجد فرق"], c:0},
+            {q:"أين نجد مستشعرات درجة الحرارة؟", o:["أجهزة التكييف","الثلاجات","الهواتف","جميع ما سبق"], c:3},
+            {q:"ما وظيفة مستشعرات التقارب؟", o:["اكتشاف وجود جسم قريب","قياس الصوت","قياس الضوء","قياس الضغط"], c:0},
+            {q:"ما هو الواقع الافتراضي VR؟", o:["بيئة رقمية ثلاثية الأبعاد تحاكي الواقع","صورة ثابتة","فيديو","نص"], c:0},
+            {q:"كيف يختلف الواقع المعزز AR عن الواقع المختلط MR؟", o:["AR يضيف عناصر رقمية للواقع وMR يدمجها بشكل تفاعلي","كلاهما نفس الشيء","MR مجرد صور","AR فيديو"], c:0},
+
+            // 98–100: مستندات الأعمال وصحة البيانات
+            {q:"ما مبادئ تصميم مستندات الأعمال؟", o:["التقارب والمحاذاة والتباين والتكرار","الطباعة والنسخ والحذف","التلوين فقط","الكتابة فقط"], c:0},
+            {q:"الفرق بين البيانات والمعلومات والمعرفة هو:", o:["البيانات خام والمعلومات معالجة والمعرفة فهم","كلها نفس الشيء","المعلومات خام","المعرفة بيانات"], c:0},
+            {q:"ما أنواع التحقق من صحة البيانات؟", o:["التواجد والطول والنطاق والصيغة والنوع","الحذف فقط","النسخ فقط","الطباعة فقط"], c:0},
+
+            // 101–110: علم البيانات وتحليل المعلومات
+            {q:"يجمع علم البيانات بين عدة مجالات لتحويل البيانات الخام إلى قرارات ذكية، ما هذه المجالات؟", o:["علوم الحاسب والإحصاء والرياضيات","البرمجة والتصميم الجرافيكي والطباعة","الشبكات السلكية وهندسة الكهرباء والفيزياء","التاريخ والجغرافيا واللغات"], c:0},
+            {q:"إذا كنت تتابع سعر سهم شركة لحظة بلحظة على موقع إلكتروني، فأي نوع من البيانات هذا؟", o:["البيانات الثابتة","البيانات المتغيرة","البيانات الأبجدية","البيانات المطبوعة"], c:1},
+            {q:"عند إدخال الرمز \"#A52\" في قاعدة بيانات، يصنف هذا النوع من البيانات على أنه:", o:["بيانات أبجدية","بيانات رقمية","بيانات أبجدية رقمية (Alphanumeric)","بيانات فيديو"], c:2},
+            {q:"ما المعيار الذي يحدد مدى حداثة المعلومات ومناسبتها لوقت اتخاذ القرار؟", o:["الدقة","التوقيت","مستوى التفاصيل","الكفاية"], c:1},
+            {q:"الهدف الأساسي من ترميز البيانات مثل رموز المطارات (DMM) هو:", o:["زيادة مساحة التخزين","تسريع البحث وإدخال البيانات","جعل البيانات غامضة","تحويل النصوص إلى صور"], c:1},
+            {q:"أي من الوسائل التالية تستخدم لجمع مصادر البيانات الأولية (Primary Data)؟", o:["الكتب والمجلات","المستشعرات والاستبانات المباشرة","التقارير المنشورة","البحث في الإنترنت"], c:1},
+            {q:"إذا أراد محلل بيانات التنبؤ باتجاه المبيعات خلال السنوات القادمة، فأي مخطط الأنسب؟", o:["المخطط العمودي","المخطط الخطي","الجدول النصي","الصور الفوتوغرافية"], c:1},
+            {q:"يفضل استخدام المخطط العمودي عندما نريد:", o:["عرض التغير مع الزمن","المقارنة بين مجموعات بيانات مختلفة","تقليل حجم الصورة","تخزين البيانات"], c:1},
+            {q:"الفرق بين البيانات والمعلومات هو أن المعلومات:", o:["بيانات خام","بيانات تمت معالجتها وأصبح لها معنى","مجرد أرقام","لا تساعد في اتخاذ القرار"], c:1},
+            {q:"عندما تعطي المعلومات صورة كاملة دون نقص فإنها تحقق معيار:", o:["الملاءمة","الكفاية","الدقة","مستوى التفاصيل"], c:1}
         ];
+
+        // تأكيد العدد 110
+        console.log('عدد الأسئلة المحملة:', quizData.length);
 
         // متغيرات عامة
         let questions = [];
@@ -393,7 +430,6 @@
         let score = 0;
         let canAnswer = true;
 
-        // دالة خلط الأسئلة (عشوائية)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -402,186 +438,98 @@
             return array;
         }
 
-        // بدء الاختبار
         function startQuiz() {
-            // إخفاء شاشة البداية وإظهار شاشة الاختبار
             document.getElementById('startScreen').style.display = 'none';
             document.getElementById('quizContainer').style.display = 'block';
-            
-            // خلط الأسئلة
             questions = shuffleArray([...quizData]);
             currentQuestionIndex = 0;
             score = 0;
             canAnswer = true;
-            
-            // عرض أول سؤال
             displayQuestion();
         }
 
-        // عرض السؤال الحالي
         function displayQuestion() {
             if (currentQuestionIndex >= questions.length) {
                 showResults();
                 return;
             }
-
             canAnswer = true;
-            const question = questions[currentQuestionIndex];
-            
-            // تحديث العداد
-            document.getElementById('questionCounter').textContent = 
-                `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
-            
-            // تحديث شريط التقدم
+            const q = questions[currentQuestionIndex];
+            document.getElementById('questionCounter').textContent = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
             const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
             document.getElementById('progressBar').style.width = `${progress}%`;
-            
-            // عرض السؤال
-            document.getElementById('questionText').textContent = question.question;
-            
-            // عرض الخيارات
+            document.getElementById('questionText').textContent = q.q;
             const optionsContainer = document.getElementById('optionsContainer');
             optionsContainer.innerHTML = '';
-            
-            // خلط الخيارات عشوائياً
-            const shuffledOptions = shuffleArray([...question.options]);
-            
-            shuffledOptions.forEach((option, index) => {
-                const optionElement = document.createElement('div');
-                optionElement.className = 'option';
-                optionElement.textContent = option;
-                
-                // معرفة الرقم الصحيح للخيار بعد الخلط
-                const originalCorrectIndex = question.correct;
-                const originalCorrectText = question.options[originalCorrectIndex];
-                
-                optionElement.onclick = () => checkAnswer(option, originalCorrectText);
-                optionsContainer.appendChild(optionElement);
+            const shuffledOptions = shuffleArray([...q.o]);
+            shuffledOptions.forEach(optionText => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                optDiv.textContent = optionText;
+                optDiv.onclick = () => checkAnswer(optionText, q.o[q.c]);
+                optionsContainer.appendChild(optDiv);
             });
-            
-            // إخفاء التغذية الراجعة السابقة
             document.getElementById('feedback').className = 'feedback';
             document.getElementById('feedback').textContent = '';
-            
-            // إخفاء نتيجة السابق إذا كانت ظاهرة
             document.getElementById('resultContainer').classList.add('hidden');
             document.getElementById('quizContainer').classList.remove('quiz-finished');
         }
 
-        // التحقق من الإجابة
-        function checkAnswer(selectedOption, correctOption) {
+        function checkAnswer(selected, correct) {
             if (!canAnswer) return;
-            
             canAnswer = false;
-            
             const feedback = document.getElementById('feedback');
             const options = document.getElementsByClassName('option');
-            
-            // تعطيل جميع الخيارات
-            for (let option of options) {
-                option.style.pointerEvents = 'none';
+            for (let opt of options) opt.style.pointerEvents = 'none';
+            const isCorrect = (selected === correct);
+            for (let opt of options) {
+                if (opt.textContent === correct) opt.classList.add('correct-answer');
+                if (!isCorrect && opt.textContent === selected) opt.classList.add('wrong-answer');
             }
-            
-            // التحقق من صحة الإجابة
-            const isCorrect = (selectedOption === correctOption);
-            
-            // تمييز الخيارات
-            for (let option of options) {
-                if (option.textContent === correctOption) {
-                    option.classList.add('correct-answer');
-                }
-                if (!isCorrect && option.textContent === selectedOption) {
-                    option.classList.add('wrong-answer');
-                }
-            }
-            
-            // عرض التغذية الراجعة
             if (isCorrect) {
                 feedback.className = 'feedback correct';
                 feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
                 score++;
             } else {
                 feedback.className = 'feedback incorrect';
-                feedback.textContent = `❌ إجابة خاطئة! الإجابة الصحيحة هي: ${correctOption}`;
+                feedback.textContent = `❌ إجابة خاطئة! الإجابة الصحيحة هي: ${correct}`;
             }
-            
-            // الانتقال للسؤال التالي
             currentQuestionIndex++;
-            
-            // الانتقال إلى السؤال التالي بعد تأخير
             setTimeout(() => {
-                if (currentQuestionIndex >= questions.length) {
-                    showResults();
-                } else {
-                    displayQuestion();
-                }
-            }, 2000);
+                if (currentQuestionIndex >= questions.length) showResults();
+                else displayQuestion();
+            }, 1600);
         }
 
-        // عرض النتائج
         function showResults() {
             document.getElementById('quizContainer').classList.add('quiz-finished');
             document.getElementById('resultContainer').classList.remove('hidden');
-            
             const percentage = (score / questions.length) * 100;
-            
-            document.getElementById('scoreDisplay').textContent = 
-                `لقد حصلت على ${score} من ${questions.length}`;
-            document.getElementById('percentageDisplay').textContent = 
-                `نسبة النجاح: ${percentage.toFixed(1)}%`;
-            
-            // رسالة تشجيعية حسب النتيجة
-            let encouragementText = '';
-            let encouragementClass = '';
-            
-            if (percentage >= 80) {
-                encouragementText = '🌟ممتاز! أداء رائع! أنت مذاكر كويس!';
-                encouragementClass = 'excellent';
-            } else if (percentage >= 60) {
-                encouragementText = '👍 جيد جداً! عندك معلومات جيدة، بس تحسن أكثر!';
-                encouragementClass = 'good';
-            } else if (percentage >= 40) {
-                encouragementText = '📚 جيد! حاول مراجعة المزيد من المعلومات الي فاتتك!';
-                encouragementClass = 'average';
-            } else {
-                encouragementText = '💪 لا تستسلم! المراجعة والممارسة المستمرة تجعلك أفضل!';
-                encouragementClass = 'try-again';
-            }
-            
-            // إزالة أي رسالة تشجيع سابقة
-            const oldEncouragement = document.querySelector('.encouragement');
-            if (oldEncouragement) {
-                oldEncouragement.remove();
-            }
-            
-            // إضافة رسالة تشجيع جديدة
+            document.getElementById('scoreDisplay').textContent = `لقد حصلت على ${score} من ${questions.length}`;
+            document.getElementById('percentageDisplay').textContent = `نسبة النجاح: ${percentage.toFixed(1)}%`;
+            let encouragementText = '', encouragementClass = '';
+            if (percentage >= 80) { encouragementText = '🌟 ممتاز! أداء رائع!'; encouragementClass = 'excellent'; }
+            else if (percentage >= 60) { encouragementText = '👍 جيد جداً! حافظ على التميز'; encouragementClass = 'good'; }
+            else if (percentage >= 40) { encouragementText = '📚 جيد، حاول مراجعة ما فاتك'; encouragementClass = 'average'; }
+            else { encouragementText = '💪 لا تستسلم! بالممارسة تتحسن'; encouragementClass = 'try-again'; }
+            const old = document.querySelector('.encouragement');
+            if (old) old.remove();
             const encouragement = document.createElement('p');
             encouragement.className = `encouragement ${encouragementClass}`;
             encouragement.textContent = encouragementText;
             document.getElementById('resultContainer').appendChild(encouragement);
         }
 
-        // إعادة الاختبار
         function restartQuiz() {
-            // العودة لشاشة البداية
             document.getElementById('startScreen').style.display = 'block';
             document.getElementById('quizContainer').style.display = 'none';
-            
-            // إعادة تعيين المتغيرات
             currentQuestionIndex = 0;
             score = 0;
-            
-            // إعادة تعيين شريط التقدم
             document.getElementById('progressBar').style.width = '0%';
-            
-            // إزالة رسالة التشجيع القديمة
-            const oldEncouragement = document.querySelector('.encouragement');
-            if (oldEncouragement) {
-                oldEncouragement.remove();
-            }
+            const old = document.querySelector('.encouragement');
+            if (old) old.remove();
         }
 
-        // تحديث عدد الأسئلة في شاشة البداية
         document.getElementById('totalQuestions').textContent = `عدد الأسئلة: ${quizData.length}`;
     </script>
 </body>
