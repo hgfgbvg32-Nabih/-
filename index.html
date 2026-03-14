@@ -361,7 +361,7 @@
             {q:"من مزايا الحوسبة السحابية:", o:["الوصول من أي مكان","المشاركة بسهولة","تقليل التكلفة","جميع ما سبق"], c:3},
             {q:"من المخاطر الأمنية للحوسبة السحابية:", o:["اختراق البيانات","فقدان الاتصال","تسريب المعلومات","جميع ما سبق"], c:3},
             {q:"ما هي المصادقة الثنائية 2FA؟", o:["استخدام طريقتين للتحقق من الهوية","كلمة مرور فقط","اسم المستخدم فقط","بريد إلكتروني"], c:0},
-            {q:"ما النفايات الرقمية؟", o:["بيانات غير ضرورية مخزنة","مكونات أجهزة","برامج حديثة","صور عالية الجودة"], c:0},
+            {q:"ما النفايات الرقمية؟", o:["مكونات أجهزة","بيانات","برامج حديثة","صور عالية الجودة"], c:0},
             {q:"ما فائدة المزامنة المستمرة؟", o:["تحديث الملفات تلقائياً بين الأجهزة","حذف الملفات","طباعة الملفات","إيقاف البرامج"], c:0},
             {q:"ما دور OneDrive؟", o:["تخزين الملفات ومشاركتها سحابياً","تشغيل الألعاب","تحرير الفيديو","تشغيل الصوت"], c:0},
 
@@ -508,10 +508,10 @@
             document.getElementById('scoreDisplay').textContent = `لقد حصلت على ${score} من ${questions.length}`;
             document.getElementById('percentageDisplay').textContent = `نسبة النجاح: ${percentage.toFixed(1)}%`;
             let encouragementText = '', encouragementClass = '';
-            if (percentage >= 80) { encouragementText = '🌟 ممتاز! أداء رائع!'; encouragementClass = 'excellent'; }
+            if (percentage >= 80) { encouragementText = '🌟  ممتاز! أداء رائع مذاكر كويس!'; encouragementClass = 'excellent'; }
             else if (percentage >= 60) { encouragementText = '👍 جيد جداً! حافظ على التميز'; encouragementClass = 'good'; }
             else if (percentage >= 40) { encouragementText = '📚 جيد، حاول مراجعة ما فاتك'; encouragementClass = 'average'; }
-            else { encouragementText = '💪 لا تستسلم! بالممارسة تتحسن'; encouragementClass = 'try-again'; }
+            else { encouragementText = '💪 لا تستسلم! بالمراجعه والممارسة تتحسن'; encouragementClass = 'try-again'; }
             const old = document.querySelector('.encouragement');
             if (old) old.remove();
             const encouragement = document.createElement('p');
