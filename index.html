@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أختبار تفاعلي مادة المهارات الرقمية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        header h1 {
+            color: #495057;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .quiz-info {
+            margin-bottom: 15px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        main {
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .counter {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #343a40;
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.2em;
+            color: #495057;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .option.correct-answer {
+            background: #4CAF50;
+            color: white;
+            border-color: #45a049;
+        }
+
+        .option.wrong-answer {
+            background: #f44336;
+            color: white;
+            border-color: #da190b;
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .result {
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result.hidden {
+            display: none;
+        }
+
+        .result h2 {
+            color: #343a40;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        #scoreDisplay {
+            font-size: 1.8em;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        #percentageDisplay {
+            font-size: 1.5em;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .encouragement {
+            font-size: 1.3em;
+            color: #4CAF50;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-finished .options,
+        .quiz-finished .question,
+        .quiz-finished .counter {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .question {
+                font-size: 1.5em;
+            }
+            
+            main {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .correct-answer {
+            animation: pulse 0.5s ease;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 30px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .quiz-description {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝أختبار تفاعلي مادة المهارات الرقمية</h1>
+            <p class="welcome-message">اختبر معلوماتك في ماسبق دراسته</p>
+            <div class="quiz-info">
+                <span id="totalQuestions">عدد الأسئلة: 10</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </header>
+
+        <main>
+            <!-- شاشة البداية -->
+            <div id="startScreen" class="start-screen">
+                <h2>مرحباً بك في الاختبار! 👋</h2>
+                <p class="quiz-description">
+                    هذا الاختبار يحتوي على 10 أسئلة في مواضيع مختلفة:<br>
+                   الشبكات<br>
+                   علم البيانات<br>
+                  الذكاء الاصطناعي<br>
+                   البرمجة <br>
+                   التحويلات
+                </p>
+                <button onclick="startQuiz()" class="start-btn">ابدأ الاختبار الآن! 🚀</button>
+            </div>
+
+            <!-- شاشة الاختبار (مخفية في البداية) -->
+            <div id="quizContainer" style="display: none;">
+                <div id="questionCounter" class="counter"></div>
+                <div id="questionText" class="question"></div>
+                <div id="optionsContainer" class="options"></div>
+                <div id="feedback" class="feedback"></div>
+                <div id="resultContainer" class="result hidden">
+                    <h2>🎉 النتيجة النهائية</h2>
+                    <p id="scoreDisplay"></p>
+                    <p id="percentageDisplay"></p>
+                    <button onclick="restartQuiz()" class="restart-btn">إعادة الاختبار</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p> اختبار تفاعلي - تقدمة أستاذة نبية الهلماني 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات الاختبار - يمكنك تعديلها وإضافة المزيد من الأسئلة
+        const quizData = [
+            {
+                question: "ما هي عاصمة فرنسا؟",
+                options: ["لندن", "باريس", "برلين", "مدريد"],
+                correct: 1
+            },
+            {
+                question: "كم عدد ألوان قوس قزح؟",
+                options: ["5", "6", "7", "8"],
+                correct: 2
+            },
+            {
+                question: "من هو مخترع المصباح الكهربائي؟",
+                options: ["نيكولا تيسلا", "توماس إديسون", "ألكسندر جراهام بيل", "ألبرت أينشتاين"],
+                correct: 1
+            },
+            {
+                question: "ما هو أكبر محيط في العالم؟",
+                options: ["المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الشمالي", "المحيط الهادئ"],
+                correct: 3
+            },
+            {
+                question: "في أي سنة هبط الإنسان على سطح القمر؟",
+                options: ["1965", "1969", "1972", "1958"],
+                correct: 1
+            },
+            {
+                question: "ما هي العملة الرسمية في اليابان؟",
+                options: ["اليوان", "الين", "الوون", "الروبية"],
+                correct: 1
+            },
+            {
+                question: "من هو مؤلف رواية 'البؤساء'؟",
+                options: ["تشارلز ديكنز", "فيكتور هوغو", "ليو تولستوي", "إرنست همنغواي"],
+                correct: 1
+            },
+            {
+                question: "ما هو أسرع حيوان بري في العالم؟",
+                options: ["الأسد", "النمر", "الفهد", "الغزال"],
+                correct: 2
+            },
+            {
+                question: "كم عدد كواكب المجموعة الشمسية؟",
+                options: ["7", "8", "9", "10"],
+                correct: 1
+            },
+            {
+                question: "ما هو العنصر الأكثر وفرة في الغلاف الجوي للأرض؟",
+                options: ["الأكسجين", "الهيدروجين", "النيتروجين", "ثاني أكسيد الكربون"],
+                correct: 2
+            }
+        ];
+
+        // متغيرات عامة
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        // دالة خلط الأسئلة (عشوائية)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // بدء الاختبار
+        function startQuiz() {
+            // إخفاء شاشة البداية وإظهار شاشة الاختبار
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            
+            // خلط الأسئلة
+            questions = shuffleArray([...quizData]);
+            currentQuestionIndex = 0;
+            score = 0;
+            canAnswer = true;
+            
+            // عرض أول سؤال
+            displayQuestion();
+        }
+
+        // عرض السؤال الحالي
+        function displayQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            canAnswer = true;
+            const question = questions[currentQuestionIndex];
+            
+            // تحديث العداد
+            document.getElementById('questionCounter').textContent = 
+                `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // عرض السؤال
+            document.getElementById('questionText').textContent = question.question;
+            
+            // عرض الخيارات
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            // خلط الخيارات عشوائياً
+            const shuffledOptions = shuffleArray([...question.options]);
+            
+            shuffledOptions.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                
+                // معرفة الرقم الصحيح للخيار بعد الخلط
+                const originalCorrectIndex = question.correct;
+                const originalCorrectText = question.options[originalCorrectIndex];
+                
+                optionElement.onclick = () => checkAnswer(option, originalCorrectText);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // إخفاء التغذية الراجعة السابقة
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').textContent = '';
+            
+            // إخفاء نتيجة السابق إذا كانت ظاهرة
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('quiz-finished');
+        }
+
+        // التحقق من الإجابة
+        function checkAnswer(selectedOption, correctOption) {
+            if (!canAnswer) return;
+            
+            canAnswer = false;
+            
+            const feedback = document.getElementById('feedback');
+            const options = document.getElementsByClassName('option');
+            
+            // تعطيل جميع الخيارات
+            for (let option of options) {
+                option.style.pointerEvents = 'none';
+            }
+            
+            // التحقق من صحة الإجابة
+            const isCorrect = (selectedOption === correctOption);
+            
+            // تمييز الخيارات
+            for (let option of options) {
+                if (option.textContent === correctOption) {
+                    option.classList.add('correct-answer');
+                }
+                if (!isCorrect && option.textContent === selectedOption) {
+                    option.classList.add('wrong-answer');
+                }
+            }
+            
+            // عرض التغذية الراجعة
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
+                score++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ إجابة خاطئة! الإجابة الصحيحة هي: ${correctOption}`;
+            }
+            
+            // الانتقال للسؤال التالي
+            currentQuestionIndex++;
+            
+            // الانتقال إلى السؤال التالي بعد تأخير
+            setTimeout(() => {
+                if (currentQuestionIndex >= questions.length) {
+                    showResults();
+                } else {
+                    displayQuestion();
+                }
+            }, 2000);
+        }
+
+        // عرض النتائج
+        function showResults() {
+            document.getElementById('quizContainer').classList.add('quiz-finished');
+            document.getElementById('resultContainer').classList.remove('hidden');
+            
+            const percentage = (score / questions.length) * 100;
+            
+            document.getElementById('scoreDisplay').textContent = 
+                `لقد حصلت على ${score} من ${questions.length}`;
+            document.getElementById('percentageDisplay').textContent = 
+                `نسبة النجاح: ${percentage.toFixed(1)}%`;
+            
+            // رسالة تشجيعية حسب النتيجة
+            let encouragementText = '';
+            let encouragementClass = '';
+            
+            if (percentage >= 80) {
+                encouragementText = '🌟ممتاز! أداء رائع! أنت مذاكر كويس!';
+                encouragementClass = 'excellent';
+            } else if (percentage >= 60) {
+                encouragementText = '👍 جيد جداً! عندك معلومات جيدة، بس تحسن أكثر!';
+                encouragementClass = 'good';
+            } else if (percentage >= 40) {
+                encouragementText = '📚 جيد! حاول مراجعة المزيد من المعلومات الي فاتتك!';
+                encouragementClass = 'average';
+            } else {
+                encouragementText = '💪 لا تستسلم! المراجعة والممارسة المستمرة تجعلك أفضل!';
+                encouragementClass = 'try-again';
+            }
+            
+            // إزالة أي رسالة تشجيع سابقة
+            const oldEncouragement = document.querySelector('.encouragement');
+            if (oldEncouragement) {
+                oldEncouragement.remove();
+            }
+            
+            // إضافة رسالة تشجيع جديدة
+            const encouragement = document.createElement('p');
+            encouragement.className = `encouragement ${encouragementClass}`;
+            encouragement.textContent = encouragementText;
+            document.getElementById('resultContainer').appendChild(encouragement);
+        }
+
+        // إعادة الاختبار
+        function restartQuiz() {
+            // العودة لشاشة البداية
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('quizContainer').style.display = 'none';
+            
+            // إعادة تعيين المتغيرات
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            // إعادة تعيين شريط التقدم
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // إزالة رسالة التشجيع القديمة
+            const oldEncouragement = document.querySelector('.encouragement');
+            if (oldEncouragement) {
+                oldEncouragement.remove();
+            }
+        }
+
+        // تحديث عدد الأسئلة في شاشة البداية
+        document.getElementById('totalQuestions').textContent = `عدد الأسئلة: ${quizData.length}`;
+    </script>
+</body>
+</html>
